@@ -1,0 +1,23 @@
+{
+  "name": "TOV SoulLift Global",
+  "short_name": "TOV SoulLift",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8B0000",
+  "description": "Daily Motivation, Bible Study, Prayer & Devotion for the world",
+  "icons": [
+    {
+      "src": "https://i.imgur.com/8QfQ8Qf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.imgur.com/8QfQ8Qf.png", 
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

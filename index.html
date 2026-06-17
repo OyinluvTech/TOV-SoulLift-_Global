@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOV SoulLift - Daily Motivation, Bible Study, Prayer</title>
+  <meta name="theme-color" content="#8B0000">
+  <meta name="description" content="TOV SoulLift Global - Daily Motivation, Bible Study, Prayer & Devotion for the world">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://i.imgur.com/8QfQ8Qf.png">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background:#F8F9FA; color:#222; line-height:1.6; }
+    .header { background:linear-gradient(135deg, #8B0000, #B22222); color:white; padding:40px 20px; text-align:center; }
+    .header h1 { font-size:32px; margin-bottom:8px; letter-spacing:1px; }
+    .header p { font-size:16px; opacity:0.95; }
+    .global-tag { background:#FFD700; color:#8B0000; padding:5px 15px; border-radius:20px; font-size:14px; font-weight:bold; display:inline-block; margin-top:10px; }
+    .container { max-width:500px; margin:0 auto; padding:20px; }
+    .card { background:white; margin:20px 0; padding:25px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.06); }
+    .section-title { font-size:22px; color:#8B0000; margin-bottom:15px; display:flex; align-items:center; gap:10px; }
+    .verse { background:#FFF5F5; padding:15px; border-left:4px solid #8B0000; margin:15px 0; font-style:italic; border-radius:0 8px 8px 0; }
+    .btn { background:#8B0000; color:white; padding:14px 28px; border-radius:8px; text-decoration:none; display:block; margin:15px 0; font-weight:600; font-size:16px; border:none; text-align:center; }
+    .btn-whatsapp { background:#25D366; }
+    .btn-outline { background:transparent; border:2px solid #8B0000; color:#8B0000; }
+    .footer { text-align:center; padding:30px 20px; color:#777; font-size:14px; }
+    .credit { font-size:12px; margin-top:12px; color:#999; }
+    .date-badge { background:#8B0000; color:white; padding:4px 12px; border-radius:20px; font-size:12px; display:inline-block; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>TOV SOULLIFT</h1>
+    <p>Daily Bread For Your Soul</p>
+    <div class="global-tag">🌍 FOR THE WORLD</div>
+  </div>
+
+  <div class="container">
+    <!-- TODAY'S MOTIVATION -->
+    <div class="card">
+      <div class="date-badge" id="todayDate"></div>
+      <h2 class="section-title">☀️ Today's Motivation</h2>
+      <p id="motivationText">You were not created to live in fear. God’s plan for you is peace, purpose, and power. Step out today knowing Heaven backs you.</p>
+      <div class="verse">Isaiah 41:10 — "Fear not, for I am with you; be not dismayed, for I am your God."</div>
+      <button class="btn btn-outline" onclick="newMotivation()">New Motivation</button>
+    </div>
+
+    <!-- BIBLE STUDY -->
+    <div class="card">
+      <h2 class="section-title">📖 Bible Study</h2>
+      <p><strong>Topic:</strong> <span id="studyTopic">Walking in Divine Purpose</span></p>
+      <p><strong>Key Text:</strong> <span id="studyVerse">Jeremiah 29:11</span></p>
+      <div class="verse" id="studyContent">
+        "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future." 
+        <br><br><strong>Reflection:</strong> God is intentional. Your life is not an accident. Ask: What step can I take today toward His plan?
+      </div>
+      <button class="btn btn-outline" onclick="newStudy()">Next Study</button>
+    </div>
+
+    <!-- PRAYER -->
+    <div class="card">
+      <h2 class="section-title">🙏 Prayer Point</h2>
+      <p id="prayerText">Father, I thank You because Your plans for me are good. Order my steps today. Let me walk in purpose, not pressure. Open doors no man can shut. In Jesus name, Amen.</p>
+      <button class="btn btn-outline" onclick="newPrayer()">New Prayer Point</button>
+    </div>
+
+    <!-- DEVOTION -->
+    <div class="card">
+      <h2 class="section-title">🔥 Daily Devotion</h2>
+      <p><strong>Theme:</strong> <span id="devotionTheme">Presence Over Pressure</span></p>
+      <p id="devotionText">The world teaches hustle. God teaches rest in His presence. Moses said, "If Your presence does not go with us, do not send us up from here." Exodus 33:15. Today, choose presence over panic. Start with 5 minutes of worship before you check your phone.</p>
+      <a href="whatsapp://send?text=🔥 TOV SoulLift Devotion: 'Presence Over Pressure' - Start your day with God. Get the free app: " 
+         class="btn btn-whatsapp" id="shareBtn">📲 Share This Devotion</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 TOV SoulLift Global</p>
+    <p>Daily bread for the nations</p>
+    <p class="credit">Built with love by (Oyinkansola Adeyemi )</p>
+  </div>
+
+  <script>
+    // Set today's date
+    document.getElementById('todayDate').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    
+    // Share button adds current URL
+    document.getElementById('shareBtn').href += window.location.href;
+    
+    // Register service worker for app install
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+
+    // Simple content rotation - you can edit these arrays
+    const motivations = [
+      "You are God’s project, not His mistake. He finishes what He starts. Philippians 1:6",
+      "Delay is not denial. God’s timing saves you from what you can’t see. Habakkuk 2:3",
+      "Your weakness is God’s stage for strength. His grace is sufficient. 2 Corinthians 12:9"
+    ];
+    const studies = [
+      {topic: "Faith Over Fear", verse: "Hebrews 11:1", content: "Faith is confidence in what we hope for. Today, replace one fear with one faith declaration."},
+      {topic: "The Power of Words", verse: "Proverbs 18:21", content: "Death and life are in the power of the tongue. Speak life over your family, health, and future today."},
+      {topic: "Divine Direction", verse: "Psalm 32:8", content: "I will instruct you and teach you in the way you should go. God leads. Stop striving, start listening."}
+    ];
+    const prayers = [
+      "Lord, silence every voice of fear in my mind. Let me hear You clearly today. Amen.",
+      "Father, I receive wisdom for every decision I make today. Order my steps. Amen.",
+      "Holy Spirit, fill me afresh. Let my life bring You glory everywhere I go today. Amen."
+    ];
+
+    function newMotivation() {
+      const random = motivations[Math.floor(Math.random() * motivations.length)];
+      document.getElementById('motivationText').innerText = random;
+    }
+    function newStudy() {
+      const random = studies[Math.floor(Math.random() * studies.length)];
+      document.getElementById('studyTopic').innerText = random.topic;
+      document.getElementById('studyVerse').innerText = random.verse;
+      document.getElementById('studyContent').innerHTML = random.content;
+    }
+    function newPrayer() {
+      const random = prayers[Math.floor(Math.random() * prayers.length)];
+      document.getElementById('prayerText').innerText = random;
+    }
+  </script>
+</body>
+</html>
